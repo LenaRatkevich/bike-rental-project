@@ -3,7 +3,7 @@ pipeline {
 
     // Указываем Jenkins, какой Maven использовать (имя должно совпадать с тем, что в Global Tool Configuration)
     tools {
-        maven 'Maven 3.9' 
+        maven 'Maven 3.10' 
     }
 
     stages {
@@ -32,7 +32,7 @@ pipeline {
         stage('Check JAR (Conditional)') {
             when {
                 // Условие: выполнять, только если имя задания содержит "BikeRental"
-                expression { env.JOB_NAME.contains('BikeRental') }
+                expression { env.JOB_NAME.contains('Bike') }
             }
             steps {
                 // Выводим список файлов в target, чтобы убедиться, что JAR создан
