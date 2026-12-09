@@ -36,4 +36,19 @@ public class RentalService {
         rentalRepository.save(rental);
         return rental;
     }
+    public void returnBicycle(Rental rental) {
+        // 1. Проверяем, что аренда еще не завершена
+        if (rental.getEndTime() != null) {
+            throw new IllegalStateException("Аренда уже завершена.");
+        }
+
+        // 2. Устанавливаем время окончания
+        rental.setEndTime(java.time.LocalDateTime.now());
+
+        // 3. Меняем статус велосипеда обратно на доступный
+        rental.getBicycle().setStatus(BicycleStatus.AVAILABLE);
+
+        // 4. Сохраняем обновленную аренду в репозиторий
+        rentalRepository.save(rental);
+    }
 }
