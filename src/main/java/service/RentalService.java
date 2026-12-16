@@ -18,9 +18,9 @@ public class RentalService {
         this.rentalRepository = rentalRepository;
     }
     public void returnBicycle(Rental rental) {
-        if (rental.getEndTime() != null) {
+        if (rental.getEndTime() != null)
             throw new IllegalStateException("Аренда уже завершена.");
-        }
+
 
         rental.setEndTime(LocalDateTime.now());
         rental.getBicycle().setStatus(BicycleStatus.AVAILABLE);
