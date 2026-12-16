@@ -85,5 +85,7 @@ public class RentalServiceTest {
         // Проверяем, что в репозитории обновилась аренда
         Rental updatedRental = rentalRepository.findById(rental.getId()).orElseThrow();
         assertNotNull(updatedRental.getEndTime());
+
     }
+
 }

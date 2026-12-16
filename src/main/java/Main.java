@@ -15,7 +15,7 @@ public class Main {
         Bicycle bicycle = new Bicycle("b1", "Trek Marlin 5", BicycleStatus.AVAILABLE);
 
         Rental rental = rentalService.createRental(customer, bicycle);
-        System.out.println("Оформлена аренда: " + rental.getId() + " для клиента " + rental.getCustomer().getName());
-        System.out.println("Новый статус велосипеда: " + bicycle.getStatus());
+        //System.out.println("Оформлена аренда: " + rental.getId() + " для клиента " + rental.getCustomer().getName());
+        //System.out.println("Новый статус велосипеда: " + bicycle.getStatus());
     }
 }
