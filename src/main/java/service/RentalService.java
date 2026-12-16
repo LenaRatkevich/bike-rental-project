@@ -38,9 +38,9 @@ public class RentalService {
     }
     public void returnBicycle(Rental rental) {
         // 1. Проверяем, что аренда еще не завершена
-        if (rental.getEndTime() != null) {
+        if (rental.getEndTime() != null)
             throw new IllegalStateException("Аренда уже завершена.");
-        }
+
 
         // 2. Устанавливаем время окончания
         rental.setEndTime(java.time.LocalDateTime.now());
