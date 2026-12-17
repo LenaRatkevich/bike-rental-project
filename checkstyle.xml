@@ -12,7 +12,6 @@
         <module name="TypeName"/>
         <module name="MethodName"/>
         <module name="LocalVariableName"/>
-        <!-- 6. Обязательные фигурные скобки в if/else/for/while -->
         <module name="NeedBraces"/>
     </module>
 </module>
