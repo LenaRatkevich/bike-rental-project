@@ -6,5 +6,9 @@ public class ConfigCheck {
         System.out.println("Environment: " + config.getEnvironment());
         System.out.println("Max bicycles: " + config.getMaxAvailableBicycles());
         System.out.println("Max rental hours: " + config.getMaxRentalHours());
+        String token = System.getProperty("admin.token");
+        if (token != null && !token.isBlank()) {
+            System.out.println("Admin token present (value hidden)");
+        }
     }
 }

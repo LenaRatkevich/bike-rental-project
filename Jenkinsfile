@@ -44,9 +44,12 @@ pipeline {
                 bat 'dir target\\*.jar'
             }
         }
-        stage('Check Configuration'){   // ← вот здесь, в конце stages
+        stage('Check Configuration') {
+            environment {
+                ADMIN_TOKEN = credentials('bicycle-admin-token')
+            }
             steps {
-                bat "java -Dapp.config=config/${params.ENVIRONMENT}.properties -cp target/classes service.ConfigCheck"
+                bat "java -Dapp.config=config/${params.ENVIRONMENT}.properties -Dadmin.token=%ADMIN_TOKEN% -cp target/classes service.ConfigCheck"
             }
         }
     }
