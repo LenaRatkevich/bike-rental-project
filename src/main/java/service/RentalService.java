@@ -27,14 +27,18 @@ public class RentalService {
         rentalRepository.save(rental);
     }
     public Rental createRental(Customer customer, Bicycle bicycle) {
+        MetricsConfig.operationsTotal.increment();
         logger.info("Попытка создать аренду для клиента {} и велосипеда {}", customer.getName(), bicycle.getId());
 
         if (bicycle.getStatus() == BicycleStatus.RENTED) {
+            MetricsConfig.operationsErrorTotal.increment();
+            MetricsConfig.rentalsNoAvailableTotal.increment(); // индивидуальная метрика
             logger.warn("Велосипед {} уже находится в аренде", bicycle.getId());
             throw new IllegalStateException("Велосипед уже находится в аренде.");
         }
 
         if (bicycle.getStatus() == BicycleStatus.IN_MAINTENANCE) {
+            MetricsConfig.operationsErrorTotal.increment();
             logger.error("Велосипед {} находится на обслуживании, аренда невозможна", bicycle.getId());
             throw new IllegalStateException("Велосипед находится на обслуживании.");
         }
@@ -49,9 +53,12 @@ public class RentalService {
         );
 
         rentalRepository.save(rental);
+        MetricsConfig.operationsSuccessTotal.increment();
+        MetricsConfig.rentalsSuccessTotal.increment(); // индивидуальная метрика
         logger.info("Аренда {} успешно создана для велосипеда {}", rental.getId(), bicycle.getId());
         return rental;
 
 
     }
 }
+
