@@ -44,5 +44,10 @@ pipeline {
                 bat 'dir target\\*.jar'
             }
         }
+        stage('Check Configuration'){   // ← вот здесь, в конце stages
+            steps {
+                bat "java -Dapp.config=config/${params.ENVIRONMENT}.properties -cp target/classes service.ConfigCheck"
+            }
+        }
     }
 }
