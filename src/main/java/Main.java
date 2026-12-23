@@ -19,13 +19,24 @@ public class Main {
         RentalService rentalService = new RentalService(repository);
 
         Customer customer = new Customer("c1", "Анна Раткевич");
-        Bicycle bicycle = new Bicycle("b1", "Trek Marlin 5", BicycleStatus.AVAILABLE);
 
-        // Сценарий 1: успешная аренда
-        Rental rental = rentalService.createRental(customer, bicycle);
-        logger.info("Оформлена аренда: {} для клиента {}", rental.getId(), rental.getCustomer().getName());
-        logger.info("Новый статус велосипеда: {}", bicycle.getStatus());
+        // Пытаемся арендовать 4 разных велосипеда при лимите 3
+        for (int i = 1; i <= 4; i++) {
+            Bicycle bicycle = new Bicycle("b" + i, "Trek Marlin " + i, BicycleStatus.AVAILABLE);
+            try {
+                Rental rental = rentalService.createRental(customer, bicycle);
+                logger.info("Аренда {} создана для велосипеда {}", rental.getId(), bicycle.getId());
+            } catch (IllegalStateException e) {
+                logger.warn("Ошибка при аренде велосипеда b{}: {}", i, e.getMessage());
+            }
+        }
 
+        logger.info("Metrics server is running. Press Ctrl+C to stop.");
 
+        try {
+            Thread.sleep(Long.MAX_VALUE);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

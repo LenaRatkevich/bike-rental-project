@@ -5,7 +5,9 @@ pipeline {
     tools {
         maven 'Maven 3.10' 
     }
-
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['dev', 'test'], description: 'Окружение для проверки конфигурации')
+    }
     stages {
         stage('Build') {
             steps {
