@@ -26,20 +26,6 @@ public class Main {
         logger.info("Оформлена аренда: {} для клиента {}", rental.getId(), rental.getCustomer().getName());
         logger.info("Новый статус велосипеда: {}", bicycle.getStatus());
 
-        // Сценарий 2: повторная попытка арендовать тот же велосипед (ожидаемая ошибка)
-        try {
-            rentalService.createRental(customer, bicycle);
-        } catch (IllegalStateException e) {
-            logger.warn("Ожидаемая ошибка: {}", e.getMessage());
-        }
 
-        logger.info("Metrics server is running. Press Ctrl+C to stop.");
-
-        // Держим сервер запущенным, чтобы Prometheus мог собирать метрики
-        try {
-            Thread.sleep(Long.MAX_VALUE);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
     }
 }
