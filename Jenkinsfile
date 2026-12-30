@@ -49,6 +49,7 @@ pipeline {
                 ADMIN_TOKEN = credentials('bicycle-admin-token')
             }
             steps {
+                echo "=== Monitoring: configuration and metrics check ==="
                 bat "java -Dapp.config=config/${params.ENVIRONMENT}.properties -Dadmin.token=%ADMIN_TOKEN% -cp target/classes service.ConfigCheck"
             }
         }
