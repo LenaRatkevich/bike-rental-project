@@ -21,7 +21,7 @@ public class Main {
         Customer customer = new Customer("c1", "Анна Раткевич");
 
         // Пытаемся арендовать 4 разных велосипеда при лимите 3
-        for (int i = 1; i <= 4; i++) {
+        for (int i = 1; i <= 2; i++) {
             Bicycle bicycle = new Bicycle("b" + i, "Trek Marlin " + i, BicycleStatus.AVAILABLE);
             try {
                 Rental rental = rentalService.createRental(customer, bicycle);
