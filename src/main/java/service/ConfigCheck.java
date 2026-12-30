@@ -10,6 +10,5 @@ public class ConfigCheck {
         if (token != null && !token.isBlank()) {
             System.out.println("Admin token present (value hidden)");
         }
-
     }
 }
