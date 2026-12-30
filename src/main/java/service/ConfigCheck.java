@@ -11,7 +11,5 @@ public class ConfigCheck {
             System.out.println("Admin token present (value hidden)");
         }
 
-        System.out.println("=== Metrics ===");
-        System.out.println(MetricsConfig.getRegistry().scrape());
     }
 }
